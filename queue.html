@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MaeveRinthena - Queue</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <div class="browser-bar">
+        <div class="nav-buttons">
+            <button class="nav-btn">←</button>
+            <button class="nav-btn">→</button>
+            <button class="nav-btn">↻</button>
+        </div>
+        <div class="breadcrumb-inline">
+            <span>MaeveRinthena / Queue</span>
+        </div>
+    </div>
+
+    <nav class="main-nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="tos.html" class="nav-link">TOS</a>
+        <a href="prices.html" class="nav-link">Prices</a>
+        <a href="queue.html" class="nav-link active">Queue</a>
+        <a href="reviews.html" class="nav-link">Reviews</a>
+                <a href="gallery.html" class="nav-link">Gallery</a>
+
+    </nav>
+
+    <main class="container queue-page">
+        <div class="queue-header">
+            <h1 class="queue-title">Commission Queue</h1>
+            <div class="admin-controls">
+                <button id="admin-toggle" class="admin-btn">Admin Mode</button>
+                <a href="manage-requests.html" id="manage-requests-link" class="admin-btn" style="display: none; text-decoration: none;">📋 Manage Requests</a>
+            </div>
+        </div>
+
+        <div id="status-banner" class="status-banner status-open">
+            <div class="status-badge">COMMISSIONS OPEN!</div>
+            <div id="status-warning" class="status-warning">
+                <span class="warning-icon">⚠️</span>
+                <span id="status-message">Status: Slow Due to Holidays</span>
+            </div>
+        </div>
+
+        <div class="queue-stats">
+            <div class="stat-card stat-dark">
+                <div class="stat-icon">📋</div>
+                <h3>Open Slots</h3>
+                <div class="stat-value" id="open-slots">0/5</div>
+                <p class="stat-label">Slots available</p>
+            </div>
+            <div class="stat-card stat-blue">
+                <div class="stat-icon">🎨</div>
+                <h3>Waitlist</h3>
+                <div class="stat-value" id="current-queue">0</div>
+                <p class="stat-label">Active commissions</p>
+            </div>
+            <div class="stat-card stat-darker">
+                <div class="stat-icon">🎲</div>
+                <h3>Estimated Wait</h3>
+                <div class="stat-value" id="estimated-wait">No wait</div>
+                <p class="stat-label">Per commission</p>
+            </div>
+        </div>
+
+        <div class="active-queue-section">
+            <div class="section-header">
+                <h2>📋 Active Commission Queue</h2>
+                <div class="header-actions">
+                    <span class="auto-update">Updates Automatically</span>
+                    <button id="add-commission-btn" class="btn btn-primary" style="display: none;">+ Add Commission</button>
+                </div>
+            </div>
+            <div class="queue-list" id="queue-list">
+                <div class="empty-queue">
+                    <div class="empty-icon">🎨</div>
+                    <p>No active commissions at the moment</p>
+                    <p class="empty-subtext">Check back soon or request a commission!</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Admin Login Modal -->
+    <div id="admin-login-modal" class="modal">
+        <div class="modal-content admin-modal">
+            <button class="modal-close" onclick="closeAdminLogin()">✕</button>
+            <h2>Admin Login</h2>
+            <input type="password" id="admin-password" placeholder="Enter admin password" class="admin-input">
+            <button class="btn btn-primary" onclick="loginAdmin()">Login</button>
+        </div>
+    </div>
+
+    <!-- Add Commission Modal -->
+    <div id="add-commission-modal" class="modal">
+        <div class="modal-content commission-modal">
+            <button class="modal-close" onclick="closeAddCommission()">✕</button>
+            <h2>Add New Commission</h2>
+            
+            <div class="form-group">
+                <label>Client Name</label>
+                <input type="text" id="comm-client-name" placeholder="Enter client name" class="form-input">
+            </div>
+
+            <div class="form-group">
+                <label>Commission Type</label>
+                <select id="comm-type" class="form-input">
+                    <option value="">Select commission type...</option>
+                    <option value="headshot">Headshot/Half Body</option>
+                    <option value="fullbody">Full Body</option>
+                    <option value="sketch">Sketch</option>
+                    <option value="reference_sheet">Reference Sheet</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Status</label>
+                <select id="comm-status" class="form-input">
+                    <option value="waiting">Waiting</option>
+                    <option value="in_progress">In Progress</option>
+                    <option value="completed">Completed</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Price ($)</label>
+                <input type="number" id="comm-price" placeholder="Enter price" class="form-input">
+            </div>
+
+            <div class="form-group">
+                <label>Notes (Optional)</label>
+                <textarea id="comm-notes" placeholder="Any additional notes..." class="form-input" rows="3"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="comm-show-name">
+                    <span>Show client name publicly</span>
+                </label>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn btn-primary" onclick="addCommission()">Add Commission</button>
+                <button class="btn btn-secondary" onclick="closeAddCommission()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Settings Modal -->
+    <div id="admin-settings-modal" class="modal">
+        <div class="modal-content settings-modal">
+            <button class="modal-close" onclick="closeAdminSettings()">✕</button>
+            <h2>Queue Settings</h2>
+            
+            <div class="form-group">
+                <label>Commission Status</label>
+                <div class="toggle-group">
+                    <button id="toggle-open" class="toggle-btn active" onclick="setQueueStatus(true)">Open</button>
+                    <button id="toggle-closed" class="toggle-btn" onclick="setQueueStatus(false)">Closed</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Total Slots</label>
+                <input type="number" id="settings-total-slots" value="5" class="form-input" min="1" max="20">
+            </div>
+
+            <div class="form-group">
+                <label>Current Waitlist Count</label>
+                <div class="waitlist-controls">
+                    <input type="number" id="settings-waitlist-count" value="0" class="form-input" min="0" readonly>
+                    <button class="btn btn-secondary" onclick="editWaitlistCount()">✏️ Edit Manually</button>
+                </div>
+                <p class="form-hint">*This is automatically calculated from active commissions, but you can override it manually*</p>
+            </div>
+
+            <div class="form-group">
+                <label>Status Message</label>
+                <input type="text" id="settings-status-msg" placeholder="e.g., Slow Due to Holidays" class="form-input">
+            </div>
+
+            <div class="form-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="settings-show-status">
+                    <span>Show status message</span>
+                </label>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn btn-primary" onclick="saveQueueSettings()">Save Settings</button>
+                <button class="btn btn-secondary" onclick="closeAdminSettings()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="supabase-config.js"></script>
+    <script src="queue-functions.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

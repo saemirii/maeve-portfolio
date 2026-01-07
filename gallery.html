@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MaeveRinthena - Gallery</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <div class="browser-bar">
+        <div class="nav-buttons">
+            <button class="nav-btn">←</button>
+            <button class="nav-btn">→</button>
+            <button class="nav-btn">↻</button>
+        </div>
+        <div class="breadcrumb-inline">
+            <span>MaeveRinthena / Gallery</span>
+        </div>
+    </div>
+
+    <nav class="main-nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="tos.html" class="nav-link">TOS</a>
+        <a href="prices.html" class="nav-link">Prices</a>
+        <a href="queue.html" class="nav-link">Queue</a>
+        <a href="reviews.html" class="nav-link">Reviews</a>
+        <a href="gallery.html" class="nav-link active">Gallery</a>
+    </nav>
+
+    <main class="container gallery-page">
+        <div class="gallery-header">
+            <h1 class="gallery-title">Gallery</h1>
+            <div class="gallery-actions">
+                <button id="gallery-admin-toggle" class="admin-btn">Admin Mode</button>
+                <button id="add-artwork-btn" class="btn btn-primary" style="display: none;">+ Add Artwork</button>
+            </div>
+        </div>
+
+        <div id="gallery-grid" class="gallery-grid">
+            <div class="empty-gallery">
+                <div class="empty-icon">🎨</div>
+                <p>No artworks in the gallery yet</p>
+                <p class="empty-subtext">Check back soon to see my latest work!</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Admin Login Modal -->
+    <div id="gallery-admin-login-modal" class="modal">
+        <div class="modal-content admin-modal">
+            <button class="modal-close" onclick="closeGalleryAdminLogin()">✕</button>
+            <h2>Admin Login</h2>
+            <input type="password" id="gallery-admin-password" placeholder="Enter admin password" class="admin-input">
+            <button class="btn btn-primary" onclick="loginGalleryAdmin()">Login</button>
+        </div>
+    </div>
+
+    <!-- Add Artwork Modal -->
+    <div id="add-artwork-modal" class="modal">
+        <div class="modal-content artwork-modal">
+            <button class="modal-close" onclick="closeAddArtwork()">✕</button>
+            <h2>Add New Artwork</h2>
+            
+            <div class="form-group">
+                <label>Upload Method</label>
+                <div class="upload-method-toggle">
+                    <button class="method-btn active" onclick="setUploadMethod('file')">📎 Upload File</button>
+                    <button class="method-btn" onclick="setUploadMethod('url')">🔗 Image URL</button>
+                </div>
+            </div>
+
+            <div id="file-upload-section" class="form-group">
+                <label>Select Image</label>
+                <div class="file-upload-area" id="file-upload-area">
+                    <input type="file" id="artwork-file" accept="image/*" class="file-input">
+                    <div class="upload-placeholder">
+                        <span class="upload-icon">📷</span>
+                        <p>Click to select or drag & drop image</p>
+                        <p class="upload-hint">PNG, JPG, GIF up to 10MB</p>
+                    </div>
+                    <div id="preview-container" class="preview-container" style="display: none;">
+                        <img id="image-preview" class="image-preview" alt="Preview">
+                        <button class="remove-preview-btn" onclick="removePreview()">✕</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="url-upload-section" class="form-group" style="display: none;">
+                <label>Image URL</label>
+                <input type="text" id="artwork-url" placeholder="https://example.com/image.jpg" class="form-input">
+                <div id="url-preview-container" class="preview-container" style="display: none; margin-top: 15px;">
+                    <img id="url-image-preview" class="image-preview" alt="Preview">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Client Name (Private - Only visible to you)</label>
+                <input type="text" id="artwork-client-name" placeholder="Enter client name" class="form-input">
+            </div>
+
+            <div class="form-group">
+                <label>Finished Date</label>
+                <input type="date" id="artwork-finished-date" class="form-input">
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn btn-primary" onclick="saveArtwork()" id="save-artwork-btn">Add Artwork</button>
+                <button class="btn btn-secondary" onclick="closeAddArtwork()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Viewer Modal -->
+    <div id="image-viewer-modal" class="modal image-viewer-modal">
+        <button class="modal-close image-viewer-close" onclick="closeImageViewer()">✕</button>
+        <div class="image-viewer-content">
+            <img id="viewer-image" src="" alt="Artwork">
+            <div class="image-viewer-info">
+                <p class="viewer-date" id="viewer-date"></p>
+                <p class="viewer-client" id="viewer-client" style="display: none;"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="supabase-config.js"></script>
+    <script src="gallery-functions.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

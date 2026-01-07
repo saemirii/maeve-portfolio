@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MaeveRinthena - TOS</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="browser-bar">
+        <div class="nav-buttons">
+            <button class="nav-btn">←</button>
+            <button class="nav-btn">→</button>
+            <button class="nav-btn">↻</button>
+        </div>
+        <div class="breadcrumb-inline">
+            <span>MaeveRinthena / TOS</span>
+        </div>
+    </div>
+
+    <nav class="main-nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="tos.html" class="nav-link active">TOS</a>
+        <a href="prices.html" class="nav-link">Prices</a>
+        <a href="queue.html" class="nav-link">Queue</a>
+        <a href="reviews.html" class="nav-link">Reviews</a>
+        <a href="gallery.html" class="nav-link">Gallery</a> 
+    </nav>
+
+    <main class="container tos-page">
+        <div class="tos-header">
+            <h1 class="tos-title">TERMS OF SERVICE</h1>
+            <h2 class="tos-subtitle">Read carefully before commissioning</h2>
+            <p class="tos-description">Please read all the Terms of Service categories before ordering a commission.</p>
+            <img src="resources/book.png" alt="Normal Priority" class="book-img">
+
+        </div>
+
+            <img src="resources/divider.png" alt="Normal Priority" class="divider-img">
+
+
+        <!-- Artwork Ownership -->
+        <div class="tos-section">
+            <h3 class="section-title">Artwork Ownership & Rights</h3>
+            <div class="section-content">
+                <p><strong>Important:</strong> All artworks are owned by me, but as the client you will have rights to use the artwork for self usage. I will not remove them from you, however you're not allowed to post the art as made by you or attempt to remove my watermark. <br>
+If you wish to use the art for commercial use please inform me, you may or may not have to pay a small fee. <br>
+If you wish to buy the rights for the artwork please inform me as well, after you buy it you will have full access to do whatever you want and receive the actual file. <br>
+In ANY case, AI usage will not be tolerated, you may not feed my art to AI or use it to train AI.
+</p>
+            </div>
+        </div>
+
+        <!-- Commission Timeline -->
+        <div class="tos-section">
+            <h3 class="section-title">Commission Timeline</h3>
+            <div class="section-content">
+                <p>Commissions have different due dates and it's up to me to work at my own pace. If you wish to give me a specific deadline, this will charge extra for rush/priority service.</p>
+                
+                <div class="timeline-cards">
+                    <div class="timeline-card green">
+                        <img src="resources/timeline-normal.png" alt="Normal Priority" class="timeline-img">
+                        <h4>Normal Priority</h4>
+                        <p class="timeline-duration">1-5 weeks</p>
+                    </div>
+                    <div class="timeline-card yellow">
+                        <img src="resources/timeline-high.png" alt="High Priority" class="timeline-img">
+                        <h4>High Priority</h4>
+                        <p class="timeline-duration">1-2 weeks</p>
+                        <p class="timeline-price">+$15</p>
+                    </div>
+                    <div class="timeline-card red">
+                        <img src="resources/timeline-urgent.png" alt="Urgent Rush" class="timeline-img">
+                        <h4>Urgent Rush</h4>
+                        <p class="timeline-duration">Within 1 week</p>
+                        <p class="timeline-price">+$30</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Commission Categories (Collapsible) -->
+        <div class="tos-dropdown">
+            <button class="dropdown-header">
+                <span>Commission Categories</span>
+                <span class="dropdown-icon">▲</span>
+            </button>
+            <div class="dropdown-content">
+                <div class="categories-grid">
+                    <div class="category-card will-draw">
+                        <h4>✓ Will Draw</h4>
+                        <ul>
+                            <li>Dinosaur</li>
+                            <li>Humanoid</li>
+                            <li>Fanarts/OCs</li>
+                            <li>Centaur</li>
+                            <li>Dragons</li>
+                            <li>Animals</li>
+                            <li>Icons</li>
+                            <li>Light/Medium Gore</li>
+                        </ul>
+                    </div>
+                    <div class="category-card will-attempt">
+                        <h4>⚠ Will Attempt</h4>
+                        <ul>
+                            <li>Anthro</li>
+                            <li>Complex Character</li>
+                            <li>Heavy Blood</li>
+                            <li id="nsfw-trigger" style="text-decoration: underline; cursor: pointer;" tabindex="0" aria-haspopup="dialog" aria-controls="nsfw-modal">NSFW</li>
+                        </ul>
+                    </div>
+                    <div class="category-card wont-do">
+                        <h4>✗ Won't Do</h4>
+                        <ul>
+                            <li>Fetish</li>
+                            <li>Hateful Speech</li>
+                            <li>Etc...</li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="category-note">Please DM me if what you're looking for is not specified here! I may not include everything that I will draw for certain reasons.</p>
+            </div>
+
+            <!-- NSFW Modal Markup (moved outside grid for best practice) -->
+            <div id="nsfw-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="nsfw-modal-title" style="display: none;">
+                <div class="modal-content">
+                    <span class="close" id="nsfw-close" tabindex="0" aria-label="Close NSFW modal">&times;</span>
+                    <h2 id="nsfw-modal-title">NSFW Commission Info</h2>
+                    <p>NSFW is an extra charge. It's not my main focus but if you request it I will attempt. If you're ordering NSFW art it means that: You're 18 years old. <br>Do NOT commission from me if you're underage. If I find out, I will cancel the commission and close all contacts.<br>Please DM me for information about the price and what I can and can't do.</p>
+                </div>
+            </div>
+            </div>
+        </div>
+
+        <!-- Add Ons (Collapsible) -->
+        <div class="tos-dropdown">
+            <button class="dropdown-header">
+                <span>Add Ons</span>
+                <span class="dropdown-icon">▲</span>
+            </button>
+            <div class="dropdown-content">
+                <p>Add ons can be requested upon ordering, add ons are things such as: Body Mutations, Extra characters/Etc.</p>
+                <p>Add ons can have some add on prices depending on what the add on is, some may be free of charge, others may range to 5$ to more than 50$.</p>
+                <p>If your character has an add on, for example... Your character is an Dinosaur, Triceratops that has a fur mutation instead of normal skin, and you do not include it I might not draw it, please ask all the times if your character has add on, it might be free or charged for a small price.</p>
+                <p>Although I have a set price, for example, a full human body costs around 30$, if you request for me to draw a human character full body it will be 30$, HOWEVER there are exceptions.</p>
+                <p><strong>Prices may change according to: Add On, Complex Design and some other stuff.</strong></p>
+            </div>
+        </div>
+
+        <!-- Commission Information (Collapsible) -->
+        <div class="tos-dropdown">
+            <button class="dropdown-header">
+                <span>Commission Information</span>
+                <span class="dropdown-icon">▲</span>
+            </button>
+            <div class="dropdown-content">
+                <div class="info-box">
+                    <h3>COMMISSION INFORMATION</h3>
+                    <p>I have rights to deny a commission for any reason whatsoever. I will not cancel a commission but only in extreme cases or client request.</p>
+                </div>
+
+                <h4>You'll receive updates during the process (sketch > base color -> final)</h4>
+                <p>I will always make sure to be updating the client of the progress, please feel free to let me know if you wish to change something before the artwork is finished, if you're too late to ask you might have to pay a change fee.</p>
+                <p><strong>Artwork is for personal use only.</strong></p>
+
+                <p>Upon requesting, before the money is sent and I start drawing, I will let you know the price, the price will be set and it will not be changed, unless you make a last second request such as, add on.</p>
+
+                <p>If your art request is for commercial/business use or such, please let me know beforehand, you can pay a small fee of 5/10$ to remove the watermark for such use.</p>
+
+                <p>Commissions may take up to 1-5 weeks, if the line is full it may take more than a month. Drawing isn't my full time hobby but I will still focus on your commission 🎨</p>
+
+                <h3>ORDER AND PAYMENT INFO</h3>
+
+                <p><strong>Payments can be done by USD MONEY ONLY</strong> - [For other currency please use Paypal]</p>
+
+                <h4>Accepting:</h4>
+                <div class="payment-methods">
+                    <div class="payment-card paypal">
+                        <span class="payment-icon" aria-label="PayPal">
+                            <img src="resources/paypal.png" alt="PayPal" width="28" height="28" />
+                        </span>
+                        <span>PayPal</span>
+                    </div>
+                    <div class="payment-card cashapp">
+                        <span class="payment-icon" aria-label="CashApp">
+                            <img src="resources/cashapp.png" alt="CashApp" width="28" height="28" />
+                        </span>
+                        <span>CashApp</span>
+                    </div>
+                    <div class="payment-card kofi">
+                        <span class="payment-icon" aria-label="Ko-fi">
+                            <img src="resources/kofi.png" alt="Ko-fi" width="28" height="28" />
+                        </span>
+                        <span>Ko-fi</span>
+                    </div>
+                    <div class="payment-card giftcard">
+                        <span class="payment-icon" aria-label="Gift Card">
+                            <img src="resources/giftcard.png" alt="Gift Card" width="28" height="28" />
+                        </span>
+                        <span>Gift Cards</span>
+                    </div>
+                </div>
+                <p class="payment-note">Gift Cards accepted only in certain circumstances if it's your only way to pay</p>
+
+                <h4>Payment Process</h4>
+                <p>Upon ordering, you will be required to pay at least 50% or 75% of the art first, or pay for the full price if that's your choice. However the payment can be made ONCE I start making your art (To avoid scenarios such as, 5 people requested arts, all pay but after some time after I finish slowly some start to refund.)</p>
+
+                <div class="example-box">
+                    <h4>Example:</h4>
+                    <ul>
+                        <li>- Order Request: Humanoid Oc + Add Ons = 30$</li>
+                        <li>- Required amount to pay to start sketching (Once I give you the green light that I'm available to do your sketch): 15$</li>
+                        <li>- Client is sent the Sketch.</li>
+                        <li>- Client approves the sketch.</li>
+                        <li>- Client pays the remaining money or may hold until before the finished piece is sent.</li>
+                    </ul>
+                </div>
+
+                <h4>Refund Process</h4>
+                <p>There are currently 3 refund acceptable scenarios:</p>
+                <p>50% Refund before the sketch is finalized - If I already started on your commission and the sketch is on its way, you can refund but you will only be given 50% back of what you've paid. If I've already sent you the sketch or the sketch almost done then you can't refund.
+Full Refund before any major sketch is made - If we're at the rough sketch phase, then you cannot refund by all means. 
+</p>
+                <p>By ALL THE TIMES you must contact me before refunding, if it's past the refund date, there is an exception, but you MUST contain proof.</p>
+
+                <h4>After Commission</h4>
+                <p>
+                    When your art is finished you will be sent an external link to receive the image in full quality.<br>
+                    Your artwork will be used for posting/gallery/examples unless you request for no posting at all which I will respect it.<br>
+                    You will also receive a Review code which will allow you to post a review on my website, you're not required to do it!
+                </p>
+                <p>
+                    For safety, there will be 3 different versions of your image.<br>
+                    <strong>1- Yours</strong><br>
+                    <span style="font-size:1.2em;vertical-align:middle;">&#8594;</span> You will get a version with a more hidden logo. Please don't use that image for posting as its special to you since it hides mine information and logo (they're still in but will be less visible to the eye).<br>
+                    <strong>2- Public</strong><br>
+                    <span style="font-size:1.2em;vertical-align:middle;">&#8594;</span> This version will be censored by Logo/Overlay texts/Do not repost, this version only you can repost and it will be used for public, if you want to post the finished piece you can but only you.<br>
+                    <strong>3- Instagram</strong><br>
+                    <span style="font-size:1.2em;vertical-align:middle;">&#8594;</span> This version will be censored by everything that the Public has and the AI disturbance to avoid someone feeding it to AI.
+                </p>
+
+                <div class="loyalty-box">
+                    <h3>🧧 Loyalty Program</h3>
+                    <p>Returning customers will get discounts based on how many times you've returned!</p>
+                </div>
+
+                <div class="contact-box">
+                    <h3>Questions? Let's talk!</h3>
+                    <p>If you have any questions please reach out to <strong>MaeveRinthena</strong> on discord!</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

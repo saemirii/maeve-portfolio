@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Requests - MaeveRinthena</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <div class="browser-bar">
+        <div class="nav-buttons">
+            <button class="nav-btn">←</button>
+            <button class="nav-btn">→</button>
+            <button class="nav-btn">↻</button>
+        </div>
+        <div class="breadcrumb-inline">
+            <span>MaeveRinthena / Manage Requests</span>
+        </div>
+    </div>
+
+    <nav class="main-nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="tos.html" class="nav-link">TOS</a>
+        <a href="prices.html" class="nav-link">Prices</a>
+        <a href="queue.html" class="nav-link">Queue</a>
+        <a href="reviews.html" class="nav-link">Reviews</a>
+        <a href="gallery.html" class="nav-link">Gallery</a>
+    </nav>
+
+    <main class="container manage-page">
+        <h1 class="manage-title">Manage Requests</h1>
+
+        <div class="admin-dashboard-card">
+            <h2>🔧 Admin Dashboard</h2>
+            <p>View and manage all commission requests submitted by clients</p>
+        </div>
+
+        <div id="requests-list" class="requests-list">
+            <div class="empty-requests">
+                <p>No commission requests yet</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Admin Login Modal -->
+    <div id="manage-admin-login-modal" class="modal active">
+        <div class="modal-content admin-modal">
+            <h2>Admin Login Required</h2>
+            <p>Please enter your password to view commission requests</p>
+            <input type="password" id="manage-admin-password" placeholder="Enter admin password" class="admin-input">
+            <button class="btn btn-primary" onclick="loginManageAdmin()">Login</button>
+        </div>
+    </div>
+
+    <script src="supabase-config.js"></script>
+    <script src="manage-requests-functions.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

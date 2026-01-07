@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MaeveRinthena - Prices</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="browser-bar">
+        <div class="nav-buttons">
+            <button class="nav-btn">←</button>
+            <button class="nav-btn">→</button>
+            <button class="nav-btn">↻</button>
+        </div>
+        <div class="breadcrumb-inline">
+            <span>MaeveRinthena / Prices</span>
+        </div>
+    </div>
+
+    <nav class="main-nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="tos.html" class="nav-link">TOS</a>
+        <a href="prices.html" class="nav-link active">Prices</a>
+        <a href="queue.html" class="nav-link">Queue</a>
+        <a href="reviews.html" class="nav-link">Reviews</a>
+        <a href="gallery.html" class="nav-link">Gallery</a> 
+    </nav>
+
+    <main class="container prices-page">
+        <h1 class="prices-title">PRICES</h1>
+
+        <div class="pricing-grid">
+            <div class="price-card">
+                <div class="price-header">
+                    <h2>Headshot/Half Body</h2>
+                    <span class="price-tag">$15</span>
+                </div>
+                <div class="example-images">
+                    <img src="resources/headshot-example-1.png" alt="Headshot Example 1" class="example-img previewable" onclick="openImageModal(this)">
+                    <img src="resources/headshot-example-2.png" alt="Headshot Example 2" class="example-img previewable" onclick="openImageModal(this)">
+                </div>
+                <button class="btn btn-primary btn-full" onclick="openModal('headshot')">View Details and Add-ons</button>
+            </div>
+
+            <div class="price-card">
+                <div class="price-header">
+                    <h2>Full Body</h2>
+                    <span class="price-tag">$30</span>
+                </div>
+                <div class="example-images">
+                    <img src="resources/fullbody-example-1.png" alt="Full Body Example 1" class="example-img previewable" onclick="openImageModal(this)">
+                    <img src="resources/fullbody-example-2.png" alt="Full Body Example 2" class="example-img previewable" onclick="openImageModal(this)">
+                </div>
+                <button class="btn btn-primary btn-full" onclick="openModal('fullbody')">View Details and Add-ons</button>
+            </div>
+
+            <div class="price-card">
+                <div class="price-header">
+                    <h2>Sketch</h2>
+                    <span class="price-tag">$10</span>
+                </div>
+                <div class="example-images">
+                    <img src="resources/sketch-example-1.png" alt="Sketch Example 1" class="example-img previewable" onclick="openImageModal(this)">
+                    <img src="resources/sketch-example-2.png" alt="Sketch Example 2" class="example-img previewable" onclick="openImageModal(this)">
+                </div>
+                <button class="btn btn-primary btn-full" onclick="openModal('sketch')">View Details and Add-ons</button>
+            </div>
+
+            <div class="price-card">
+                <div class="price-header">
+                    <h2>Reference Sheet</h2>
+                    <span class="price-tag">$50-100</span>
+                </div>
+                <div class="example-images">
+                    <img src="resources/refsheet-example-1.png" alt="Reference Sheet Example 1" class="example-img previewable" onclick="openImageModal(this)">
+                    <img src="resources/refsheet-example-2.png" alt="Reference Sheet Example 2" class="example-img previewable" onclick="openImageModal(this)">
+                </div>
+                <button class="btn btn-primary btn-full" onclick="openModal('refsheet')">View Details and Add-ons</button>
+            </div>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <h2>Important Information</h2>
+                <div class="info-item">
+                    <strong>🎨 Art Style:</strong> All drawings will be colored and shaded. All my drawings are "sketches/linearts" as I'm still not the best at lineart and prefer a more sketchy/detailed lines.
+                </div>
+                <div class="info-item">
+                    <strong>💰 Pricing Promise:</strong> Prices will NOT change after we agreed on a price, unless the client requests something. Tips are appreciated and accepted!
+                </div>
+                <div class="info-item">
+                    <strong>📦 Final Delivery:</strong> Upon finalization, client will most likely receive a background and no background version depending on your request.
+                </div>
+            </div>
+
+            <div class="negotiate-card">
+                <div class="chat-icon">💬</div>
+                <p>If you'd like to negotiate the prices,</p>
+                <h3>I'm always open to requests!</h3>
+            </div>
+        </div>
+    </main>
+
+    <!-- Headshot Modal -->
+    <div id="headshot-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('headshot')">✕</button>
+            <h2 class="modal-title">Headshot/Half Body</h2>
+            <div class="modal-price">$15</div>
+            
+            <h3 class="addons-title">Add-ons</h3>
+            <div class="addons-list">
+                <label class="addon-item">
+                    <input type="checkbox" data-price="5" onchange="updateTotal('headshot')">
+                    <span class="addon-name">Detailed Background</span>
+                    <span class="addon-price">+ $5</span>
+                </label>
+                <label class="addon-item">
+                    <input type="checkbox" data-price="30" onchange="updateTotal('headshot')">
+                    <span class="addon-name">Realistic Details (May change)</span>
+                    <span class="addon-price">+ $30</span>
+                </label>
+                <label class="addon-item">
+                    <input type="checkbox" data-price="10" onchange="updateTotal('headshot')">
+                    <span class="addon-name">Extra Character</span>
+                    <span class="addon-price">+ $10</span>
+                </label>
+                <label class="addon-item">
+                    <input type="checkbox" data-price="5" onchange="updateTotal('headshot')">
+                    <span class="addon-name">Complex Mutations/Skin</span>
+                    <span class="addon-price">+ $5</span>
+                </label>
+            </div>
+
+            <div class="modal-total">
+                <span>Total (Estimate)</span>
+                <span class="total-amount" id="headshot-total">$15</span>
+            </div>
+
+            <div class="modal-estimate">
+                <span>Estimate Due Date</span>
+                <span>1-2 Weeks</span>
+            </div>
+
+            <div class="modal-warning">MAY CHANGE DEPENDING ON DEMAND</div>
+            <button class="btn btn-primary btn-full modal-close-btn" onclick="closeModal('headshot')">Close</button>
+        </div>
+    </div>
+
+    <!-- Full Body Modal -->
+    <div id="fullbody-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('fullbody')">✕</button>
+            <h2 class="modal-title">Full Body</h2>
+            <div class="modal-price">$30</div>
+            
+            <h3 class="addons-title">Add-ons</h3>
+            <div class="addons-list">
+                <label class="addon-item">
+                    <input type="checkbox" data-price="20" onchange="updateTotal('fullbody')">
+                    <span class="addon-name">Detailed Background</span>
+                    <span class="addon-price">+ $20</span>
+                </label>
+                <label class="addon-item">
+                    <input type="checkbox" data-price="10" onchange="updateTotal('fullbody')">
+                    <span class="addon-name">Extra Character</span>
+                    <span class="addon-price">+ $10</span>
+                </label>
+                <label class="addon-item">
+                    <input type="checkbox" data-price="30" onchange="updateTotal('fullbody')">
+                    <span class="addon-name">Realistic Details (May change)</span>
+                    <span class="addon-price">+ $30</span>
+                </label>
+                <label class="addon-item">
+                    <input type="checkbox" data-price="5" onchange="updateTotal('fullbody')">
+                    <span class="addon-name">Complex Mutations/Skins</span>
+                    <span class="addon-price">+ $5</span>
+                </label>
+            </div>
+
+            <div class="modal-total">
+                <span>Total (Estimate)</span>
+                <span class="total-amount" id="fullbody-total">$30</span>
+            </div>
+
+            <div class="modal-estimate">
+                <span>Estimate Due Date</span>
+                <span>2-3 Weeks</span>
+            </div>
+
+            <div class="modal-warning">MAY CHANGE DEPENDING ON DEMAND</div>
+            <button class="btn btn-primary btn-full modal-close-btn" onclick="closeModal('fullbody')">Close</button>
+        </div>
+    </div>
+
+    <!-- Sketch Modal -->
+    <div id="sketch-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('sketch')">✕</button>
+            <h2 class="modal-title">Sketch</h2>
+            <div class="modal-price">$10</div>
+            <div class="modal-description">
+                This section is a sketch no color and no background. For $10 you will get a simple artwork for yourself that you can use however you want, just make sure to credit me. This can also be used for base/etc.
+            </div>
+            <h3 class="addons-title">Add-ons</h3>
+            <div class="addons-list">
+                <label class="addon-item">
+                    <input type="checkbox" data-price="5" onchange="updateTotal('sketch')">
+                    <span class="addon-name">Extra Character</span>
+                    <span class="addon-price">+ $5</span>
+                </label>
+                <label class="addon-item">
+                    <input type="checkbox" data-price="15" onchange="updateTotal('sketch')">
+                    <span class="addon-name">Complex Sketch</span>
+                    <span class="addon-price">+ $15</span>
+                </label>
+                <label class="addon-item">
+                    <input type="checkbox" data-price="3" onchange="updateTotal('sketch')">
+                    <span class="addon-name">More References (headshot/eye/paws/etc)</span>
+                    <span class="addon-price">+ $3 per reference</span>
+                </label>
+            </div>
+            <div class="modal-total">
+                <span>Total (Estimate)</span>
+                <span class="total-amount" id="sketch-total">$10</span>
+            </div>
+            <div class="modal-estimate">
+                <span>Estimate Due Date</span>
+                <span>1 Week <span class="modal-warning">[May be affected by other commissions]</span></span>
+            </div>
+            <button class="btn btn-primary btn-full modal-close-btn" onclick="closeModal('sketch')">Close</button>
+        </div>
+    </div>
+
+    <!-- Reference Sheet Modal -->
+    <div id="refsheet-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('refsheet')">✕</button>
+            <h2 class="modal-title">Reference Sheet</h2>
+            <div class="modal-price">$50-100</div>
+            <div class="modal-description">
+                This section is a reference sheet, price will change depending on your request and I will be the one to judge, the max price is $100 but will change depending if you're asking for extra or more complex requests.
+            </div>
+            <div class="modal-total">
+                <span>Estimate Due Date</span>
+                <span>1 month to 2 months (may be less)</span>
+            </div>
+            <button class="btn btn-primary btn-full modal-close-btn" onclick="closeModal('refsheet')">Close</button>
+        </div>
+    </div>
+
+    <!-- Image Preview Modal -->
+    <div id="image-preview-modal" class="modal" style="display:none;">
+        <div class="modal-content image-modal-content" style="max-width:90vw;max-height:90vh;display:flex;align-items:center;justify-content:center;">
+            <button class="modal-close" onclick="closeImageModal()" style="position:absolute;top:18px;right:24px;font-size:2em;background:none;border:none;color:#ffd700;cursor:pointer;">✕</button>
+            <img id="modal-preview-img" src="" alt="Preview" style="max-width:80vw;max-height:80vh;border-radius:12px;box-shadow:0 4px 24px rgba(0,0,0,0.25);background:#222;">
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script>
+    function openImageModal(imgElem) {
+        var modal = document.getElementById('image-preview-modal');
+        var modalImg = document.getElementById('modal-preview-img');
+        modalImg.src = imgElem.src;
+        modalImg.alt = imgElem.alt;
+        modal.style.display = 'flex';
+    }
+    function closeImageModal() {
+        var modal = document.getElementById('image-preview-modal');
+        var modalImg = document.getElementById('modal-preview-img');
+        modal.style.display = 'none';
+        modalImg.src = '';
+    }
+    // Close modal when clicking outside image
+    document.getElementById('image-preview-modal').addEventListener('click', function(e) {
+        if (e.target === this) closeImageModal();
+    });
+    </script>
+</body>
+</html>

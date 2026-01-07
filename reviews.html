@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MaeveRinthena - Reviews</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <div class="browser-bar">
+        <div class="nav-buttons">
+            <button class="nav-btn">←</button>
+            <button class="nav-btn">→</button>
+            <button class="nav-btn">↻</button>
+        </div>
+        <div class="breadcrumb-inline">
+            <span>MaeveRinthena / Reviews</span>
+        </div>
+    </div>
+
+    <nav class="main-nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="tos.html" class="nav-link">TOS</a>
+        <a href="prices.html" class="nav-link">Prices</a>
+        <a href="queue.html" class="nav-link">Queue</a>
+        <a href="reviews.html" class="nav-link active">Reviews</a>
+        <a href="gallery.html" class="nav-link">Gallery</a>
+    </nav>
+
+    <main class="container reviews-page">
+        <h1 class="reviews-title">Reviews</h1>
+
+        <!-- Admin Code Management (only visible in admin mode) -->
+        <div id="admin-code-section" class="admin-code-section" style="display: none;">
+            <div class="code-management-card">
+                <h2>🔑 Review Code Management</h2>
+                <p>View and manage all commission requests submitted by clients</p>
+                <button class="btn btn-primary" onclick="openGenerateCodeModal()">+ Generate New Code</button>
+            </div>
+
+            <div class="active-codes-section">
+                <h3>Active Codes</h3>
+                <div id="codes-list" class="codes-list"></div>
+            </div>
+        </div>
+
+        <button id="reviews-admin-toggle" class="admin-btn review-admin-btn">Admin Mode</button>
+
+        <div class="review-unlock-section">
+            <div class="unlock-icon">🔓</div>
+            <h2>Leave a Review</h2>
+            <p>If you've commissioned artwork from me, enter your unique code to unlock the review form!</p>
+            
+            <div class="unlock-form">
+                <label for="review-code">Enter your review code</label>
+                <input 
+                    type="text" 
+                    id="review-code" 
+                    class="review-code-input" 
+                    placeholder="Enter your code"
+                >
+                <button class="btn btn-primary btn-full" id="unlock-btn">
+                    🔓 Unlock Review Form
+                </button>
+            </div>
+        </div>
+
+        <div class="reviews-display" id="reviews-list">
+            <h2 class="section-heading">Client Reviews</h2>
+            <div class="no-reviews">
+                <p>No reviews yet. Be the first to leave one!</p>
+            </div>
+        </div>
+
+        <div class="review-form-container hidden" id="review-form-container">
+            <h2>Submit Your Review</h2>
+            <form class="review-form" id="review-form">
+                <div class="form-group">
+                    <label for="reviewer-name">Your Name</label>
+                    <input type="text" id="reviewer-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="rating">Rating</label>
+                    <div class="star-rating" id="star-rating">
+                        <span class="star" data-rating="1">★</span>
+                        <span class="star" data-rating="2">★</span>
+                        <span class="star" data-rating="3">★</span>
+                        <span class="star" data-rating="4">★</span>
+                        <span class="star" data-rating="5">★</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="review-text">Your Review</label>
+                    <textarea id="review-text" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Submit Review</button>
+            </form>
+        </div>
+    </main>
+
+    <!-- Admin Login Modal -->
+    <div id="reviews-admin-login-modal" class="modal">
+        <div class="modal-content admin-modal">
+            <button class="modal-close" onclick="closeReviewsAdminLogin()">✕</button>
+            <h2>Admin Login</h2>
+            <input type="password" id="reviews-admin-password" placeholder="Enter admin password" class="admin-input">
+            <button class="btn btn-primary" onclick="loginReviewsAdmin()">Login</button>
+        </div>
+    </div>
+
+    <!-- Generate Code Modal -->
+    <div id="generate-code-modal" class="modal">
+        <div class="modal-content code-modal">
+            <button class="modal-close" onclick="closeGenerateCodeModal()">✕</button>
+            <h2>🔑 Generate Review Code</h2>
+            
+            <div class="form-group">
+                <label>Client Name</label>
+                <input type="text" id="code-client-name" placeholder="Enter client name" class="form-input">
+                <p class="form-hint">*This helps you track which code belongs to which client*</p>
+            </div>
+
+            <div class="form-group">
+                <label>Review Code</label>
+                <div class="code-input-group">
+                    <input type="text" id="generated-code" class="form-input code-display" readonly>
+                    <button class="btn btn-secondary" onclick="generateRandomCode()">🔄 Generate New Code</button>
+                </div>
+            </div>
+
+            <button class="btn btn-primary btn-full" onclick="createReviewCode()">Create Code</button>
+        </div>
+    </div>
+
+    <script src="supabase-config.js"></script>
+    <script src="reviews-functions.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

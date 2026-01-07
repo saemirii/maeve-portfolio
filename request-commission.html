@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Commission - MaeveRinthena</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <div class="browser-bar">
+        <div class="nav-buttons">
+            <button class="nav-btn">←</button>
+            <button class="nav-btn">→</button>
+            <button class="nav-btn">↻</button>
+        </div>
+        <div class="breadcrumb-inline">
+            <span>MaeveRinthena / Request Commission</span>
+        </div>
+    </div>
+
+    <nav class="main-nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="tos.html" class="nav-link">TOS</a>
+        <a href="prices.html" class="nav-link">Prices</a>
+        <a href="queue.html" class="nav-link">Queue</a>
+        <a href="reviews.html" class="nav-link">Reviews</a>
+        <a href="gallery.html" class="nav-link">Gallery</a>
+    </nav>
+
+    <main class="container request-page">
+        <div class="request-modal-content">
+            <h2>Commission Request Form</h2>
+            
+            <div class="form-group">
+                <label>Your Name / Discord Username</label>
+                <input type="text" id="req-client-name" placeholder="Enter your name or Discord username" class="form-input" required>
+            </div>
+
+            <div class="form-group">
+                <label>Commission Type</label>
+                <select id="req-comm-type" class="form-input" onchange="updateAddonsAndTotal()" required>
+                    <option value="">Select commission type...</option>
+                    <option value="headshot">Headshot/Half Body - $15</option>
+                    <option value="fullbody">Full Body - $30</option>
+                    <option value="sketch">Sketch - $10</option>
+                    <option value="reference_sheet">Reference Sheet - $50</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Character Description / Reference</label>
+                <textarea id="req-character-desc" placeholder="Describe your character in detail or provide reference links..." class="form-input" rows="4" required></textarea>
+            </div>
+
+            <div class="form-group" id="addons-section" style="display: none;">
+                <label>Add-ons</label>
+                <div id="addons-list" class="checkbox-list"></div>
+            </div>
+
+            <div class="form-group">
+                <label>Priority / Deadline</label>
+                <div class="radio-list">
+                    <label class="radio-option">
+                        <input type="radio" name="priority" value="normal" data-price="0" checked onchange="updateTotal()">
+                        <div class="radio-content">
+                            <span class="radio-label">Normal Priority (1-5 weeks)</span>
+                            <span class="radio-price">No extra charge</span>
+                        </div>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="priority" value="high" data-price="15" onchange="updateTotal()">
+                        <div class="radio-content">
+                            <span class="radio-label">High Priority (1-2 weeks)</span>
+                            <span class="radio-price">+ $15</span>
+                        </div>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="priority" value="urgent" data-price="30" onchange="updateTotal()">
+                        <div class="radio-content">
+                            <span class="radio-label">Urgent (Within 1 week)</span>
+                            <span class="radio-price">+ $30</span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Payment Method</label>
+                <div class="payment-grid">
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="paypal" checked>
+                        <div class="payment-box paypal">
+                            <img src="https://cdn-icons-png.flaticon.com/512/174/174861.png" alt="PayPal" class="payment-logo">
+                            <span>PayPal</span>
+                        </div>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="cashapp">
+                        <div class="payment-box cashapp">
+                            <span style="font-size: 28px;">💵</span>
+                            <span>CashApp</span>
+                        </div>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="kofi">
+                        <div class="payment-box kofi-pay">
+                            <span style="font-size: 28px;">☕</span>
+                            <span>Ko-fi</span>
+                        </div>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="giftcard">
+                        <div class="payment-box giftcard-pay">
+                            <span style="font-size: 28px;">🎁</span>
+                            <span>Gift Card</span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Additional Notes (Optional)</label>
+                <textarea id="req-additional-notes" placeholder="Any specific requests, poses, expressions, etc..." class="form-input" rows="3"></textarea>
+            </div>
+
+            <div class="estimated-total-box">
+                <div class="total-label">Estimated Total</div>
+                <div class="total-amount" id="total-amount">$15</div>
+                <p class="total-disclaimer">This is an estimate. Final price may vary based on complexity.</p>
+            </div>
+
+            <button class="btn btn-primary btn-large" onclick="generateRequestSummary()">
+                📋 Generate Request Summary
+            </button>
+        </div>
+    </main>
+
+    <!-- Summary Modal -->
+    <div id="summary-modal" class="modal">
+        <div class="modal-content summary-modal-content">
+            <button class="modal-close" onclick="closeSummary()">✕</button>
+            <h2>📋 Commission Request Summary</h2>
+            
+            <div class="summary-content" id="summary-content"></div>
+            
+            <div class="summary-actions">
+                <button class="btn btn-primary" onclick="copySummary()">📋 Copy to Clipboard</button>
+                <button class="btn btn-secondary" onclick="submitRequest()">✅ Submit Request</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="modal">
+        <div class="modal-content success-modal-content">
+            <h2>✅ Request Submitted!</h2>
+            <p>Your commission request has been submitted successfully. I'll review it and get back to you soon!</p>
+            <button class="btn btn-primary" onclick="window.location.href='queue.html'">View Queue</button>
+        </div>
+    </div>
+
+    <script src="supabase-config.js"></script>
+    <script src="request-functions.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
